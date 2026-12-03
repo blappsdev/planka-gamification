@@ -105,7 +105,10 @@ function* triggerLogout({ broadcast = true } = {}) {
     yield call(broadcastLogout);
   }
   yield put(actions.dismissAutoLogoutWarning());
-  yield call(logoutService, true);
+
+  // Bring the user back to the screen they were on once they sign in again.
+  const { pathname, search, hash } = window.location;
+  yield call(logoutService, true, `${pathname}${search}${hash}`);
 }
 
 function* waitForRelevantEvent(channel, predicate) {

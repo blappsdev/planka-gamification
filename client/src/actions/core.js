@@ -88,9 +88,11 @@ const updateHomeView = (value) => ({
   },
 });
 
-const logout = () => ({
+const logout = (backUrl) => ({
   type: ActionTypes.LOGOUT,
-  payload: {},
+  payload: {
+    backUrl,
+  },
 });
 
 logout.revokeAccessToken = () => ({

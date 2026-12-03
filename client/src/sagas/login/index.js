@@ -8,6 +8,7 @@ import { call, cancel, fork, take } from 'redux-saga/effects';
 import watchers from './watchers';
 import services from './services';
 import runWatchers from '../run-watchers';
+import { getBackUrl } from '../../utils/back-url';
 import ActionTypes from '../../constants/ActionTypes';
 
 export default function* loginSaga() {
@@ -22,5 +23,12 @@ export default function* loginSaga() {
   ]);
 
   yield cancel(watcherTasks);
-  yield call(services.goToRoot);
+
+  const backUrl = getBackUrl(window.location.search);
+
+  if (backUrl) {
+    yield call(services.goTo, backUrl);
+  } else {
+    yield call(services.goToRoot);
+  }
 }

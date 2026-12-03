@@ -116,7 +116,7 @@ export function* updateHomeView(value) {
   }
 }
 
-export function* logout(revokeAccessToken) {
+export function* logout(revokeAccessToken, backUrl) {
   yield call(removeAccessToken);
   // Everything this window was holding about the boards it had open. None of it
   // belongs to the next person to sign in here.
@@ -132,7 +132,7 @@ export function* logout(revokeAccessToken) {
     }
   }
 
-  yield put(actions.logout()); // TODO: next url
+  yield put(actions.logout(backUrl));
 }
 
 export default {

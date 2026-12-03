@@ -4,13 +4,13 @@
  */
 
 import { apply, fork, take } from 'redux-saga/effects';
+import { buildLoginUrl } from '../../utils/back-url';
 
 import watchers from './watchers';
 import services from './services';
 import runWatchers from '../run-watchers';
 import { socket } from '../../api';
 import ActionTypes from '../../constants/ActionTypes';
-import Paths from '../../constants/Paths';
 
 export default function* coreSaga() {
   yield runWatchers(watchers);
@@ -19,7 +19,9 @@ export default function* coreSaga() {
   yield fork(services.initializeCore);
   yield fork(services.autoLogout);
 
-  yield take(ActionTypes.LOGOUT);
+  const {
+    payload: { backUrl },
+  } = yield take(ActionTypes.LOGOUT);
 
-  window.location.href = Paths.LOGIN;
+  window.location.href = buildLoginUrl(backUrl);
 }
