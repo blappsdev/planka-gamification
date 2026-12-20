@@ -14,6 +14,7 @@ import {
 } from './core';
 import { isLocalId } from '../utils/local-id';
 import { isUserAdminOrProjectOwner } from '../utils/record-helpers';
+import { sortIdsByCustomOrder } from '../utils/custom-project-order';
 import { STATIC_USER_BY_ID } from '../constants/StaticUsers';
 import { BoardMembershipRoles, ProjectGroups, ProjectOrders } from '../constants/Enums';
 
@@ -21,6 +22,12 @@ const ORDER_BY_ARGS_BY_PROJECTS_ORDER = {
   [ProjectOrders.ALPHABETICALLY]: [['name', 'id.length', 'id']],
   [ProjectOrders.BY_CREATION_TIME]: [['id', 'id.length']],
 };
+
+// The default order is the user's own drag-and-drop order, when they have one.
+const applyCustomOrder = (ids, userModel, projectsOrder) =>
+  projectsOrder === ProjectOrders.BY_DEFAULT
+    ? sortIdsByCustomOrder(ids, userModel.customProjectOrder)
+    : ids;
 
 export const selectCurrentUserId = ({ auth: { userId } }) => userId;
 
@@ -114,13 +121,15 @@ export const selectFilteredProjectIdsForCurrentUser = createSelector(
       return userModel;
     }
 
-    return userModel
+    const ids = userModel
       .getFilteredProjectsModelArray(
         projectsSearch,
         isHiddenProjectsVisible,
         ORDER_BY_ARGS_BY_PROJECTS_ORDER[projectsOrder],
       )
       .map((projectModel) => projectModel.id);
+
+    return applyCustomOrder(ids, userModel, projectsOrder);
   },
 );
 
@@ -148,7 +157,7 @@ export const selectFilteredProjctIdsByGroupForCurrentUser = createSelector(
         ORDER_BY_ARGS_BY_PROJECTS_ORDER[projectsOrder],
       );
 
-    return managerProjectModels.reduce(
+    const idsByGroup = managerProjectModels.reduce(
       (result, projectModel) => {
         const group = projectModel.ownerProjectManager ? ProjectGroups.MY_OWN : ProjectGroups.TEAM;
 
@@ -163,6 +172,13 @@ export const selectFilteredProjctIdsByGroupForCurrentUser = createSelector(
         ),
         [ProjectGroups.OTHERS]: adminProjectModels.map((projectModel) => projectModel.id),
       },
+    );
+
+    return Object.fromEntries(
+      Object.entries(idsByGroup).map(([group, ids]) => [
+        group,
+        applyCustomOrder(ids, userModel, projectsOrder),
+      ]),
     );
   },
 );
@@ -182,9 +198,32 @@ export const selectFavoriteProjectIdsForCurrentUser = createSelector(
       return userModel;
     }
 
-    return userModel
+    const ids = userModel
       .getFavoriteProjectsModelArray(ORDER_BY_ARGS_BY_PROJECTS_ORDER[projectsOrder])
       .map((projectModel) => projectModel.id);
+
+    return applyCustomOrder(ids, userModel, projectsOrder);
+  },
+);
+
+// Every project of the current user, hidden ones included, in their custom
+// order: the full list a drag and drop on the home page is merged into.
+export const selectCustomOrderedProjectIdsForCurrentUser = createSelector(
+  orm,
+  (state) => selectCurrentUserId(state),
+  ({ User }, id) => {
+    if (!id) {
+      return id;
+    }
+
+    const userModel = User.withId(id);
+
+    if (!userModel) {
+      return userModel;
+    }
+
+    const ids = userModel.getProjectsModelArray().map((projectModel) => projectModel.id);
+    return sortIdsByCustomOrder(ids, userModel.customProjectOrder);
   },
 );
 
@@ -354,6 +393,7 @@ export default {
   selectFilteredProjectIdsForCurrentUser,
   selectFilteredProjctIdsByGroupForCurrentUser,
   selectFavoriteProjectIdsForCurrentUser,
+  selectCustomOrderedProjectIdsForCurrentUser,
   selectProjectsToBoardsWithEditorRightsForCurrentUser,
   selectProjectsToListsWithEditorRightsForCurrentUser,
   selectBoardIdsForCurrentUser,

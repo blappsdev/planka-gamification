@@ -142,6 +142,13 @@
  *           default: byDefault
  *           description: Default sort order for projects display (personal field)
  *           example: byDefault
+ *         customProjectOrder:
+ *           type: array
+ *           items:
+ *             type: string
+ *           nullable: true
+ *           description: Project IDs in the order the user dragged them on the home page (personal field)
+ *           example: ["1357158568008091265", "1357158568008091264"]
  *         autoLogoutMode:
  *           type: string
  *           enum: [never, 2m, 5m, 10m, 30m, 12h]
@@ -289,6 +296,7 @@ const PERSONAL_FIELD_NAMES = [
   'defaultEditorMode',
   'defaultHomeView',
   'defaultProjectsOrder',
+  'customProjectOrder',
   'autoLogoutMode',
 ];
 
@@ -408,6 +416,10 @@ module.exports = {
       isIn: Object.values(ProjectOrders),
       defaultsTo: ProjectOrders.BY_DEFAULT,
       columnName: 'default_projects_order',
+    },
+    customProjectOrder: {
+      type: 'json',
+      columnName: 'custom_project_order',
     },
     termsSignature: {
       type: 'string',

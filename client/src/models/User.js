@@ -92,6 +92,7 @@ export default class extends BaseModel {
     turnOffRecentCardHighlighting: attr(),
     isDefaultAdmin: attr(),
     autoLogoutMode: attr(),
+    customProjectOrder: attr(),
     isTotpEnabled: attr(),
     totpEnabledAt: attr(),
     totpRecoveryCodesRemaining: attr(),

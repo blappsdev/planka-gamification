@@ -95,6 +95,13 @@
  *                 enum: [byDefault, alphabetically, byCreationTime]
  *                 description: Default sort order for projects display
  *                 example: byDefault
+ *               customProjectOrder:
+ *                 type: array
+ *                 items:
+ *                   type: string
+ *                 nullable: true
+ *                 description: Project IDs in the order the user dragged them on the home page
+ *                 example: ["1357158568008091265", "1357158568008091264"]
  *               discordUserId:
  *                 type: string
  *                 nullable: true
@@ -133,7 +140,17 @@
  *         $ref: '#/components/responses/Conflict'
  */
 
-const { isDiscordUserId } = require('../../../utils/validators');
+const { isDiscordUserId, isIds } = require('../../../utils/validators');
+
+const MAX_CUSTOM_PROJECT_ORDER_LENGTH = 1000;
+
+const isCustomProjectOrder = (value) =>
+  _.isNull(value) ||
+  (_.isArray(value) &&
+    value.length <= MAX_CUSTOM_PROJECT_ORDER_LENGTH &&
+    _.every(value, _.isString) &&
+    isIds(value) &&
+    _.uniq(value).length === value.length);
 const { idInput } = require('../../../utils/inputs');
 
 const Errors = {
@@ -210,6 +227,10 @@ module.exports = {
     defaultProjectsOrder: {
       type: 'string',
       isIn: Object.values(User.ProjectOrders),
+    },
+    customProjectOrder: {
+      type: 'json',
+      custom: isCustomProjectOrder,
     },
     discordUserId: {
       type: 'string',
@@ -289,6 +310,7 @@ module.exports = {
         'defaultEditorMode',
         'defaultHomeView',
         'defaultProjectsOrder',
+        'customProjectOrder',
         'discordUserId',
         'autoLogoutMode',
         'isDeactivated',

@@ -95,6 +95,12 @@
     }
   }
 
+  .columnDragging {
+    opacity: 0.6;
+    position: relative;
+    z-index: 1;
+  }
+
   .title {
     color: #6b808c;
     font-size: 16px;
