@@ -54,7 +54,6 @@
     "serialize-javascript": "^7.0.7",
     "uuid": "$uuid",
     "compression": "^1.8.2",
-    "glob@10": "^14.0.6",
     "minimatch@9": "^11.0.8",
     "minimatch@10": "^11.0.8",
     "sails-hook-sockets": {
@@ -69,6 +68,9 @@
     },
     "skipper": {
       "semver": "^7.8.6"
+    },
+    "mocha": {
+      "glob": "^15.0.14"
     }
   },
   "dependencies": {
