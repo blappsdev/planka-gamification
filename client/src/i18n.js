@@ -102,8 +102,23 @@ const parseDatePostProcessor = {
   },
 };
 
+const dateFormatter = {
+  type: 'formatter',
+  init() {},
+  format(value, format, language) {
+    if (value instanceof Date) {
+      return i18n.dateFns.format(value, format, {
+        language,
+      });
+    }
+
+    return value;
+  },
+};
+
 i18n
   .use(LanguageDetector)
+  .use(dateFormatter)
   .use(formatDatePostProcessor)
   .use(parseDatePostProcessor)
   .use(initReactI18next)
@@ -114,15 +129,6 @@ i18n
     load: 'currentOnly',
     interpolation: {
       escapeValue: false,
-      format(value, format, language) {
-        if (value instanceof Date) {
-          return i18n.dateFns.format(value, format, {
-            language,
-          });
-        }
-
-        return value;
-      },
     },
     react: {
       useSuspense: true,

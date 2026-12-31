@@ -49,9 +49,14 @@ export default defineConfig({
     createEjsTemplate(),
   ],
   resolve: {
-    alias: {
-      'source-map-js': 'source-map',
-    },
+    alias: [
+      { find: 'source-map-js', replacement: 'source-map' },
+      // @diplodoc/transform is written for markdown-it 13, whose files had no .mjs extension
+      {
+        find: /^markdown-it\/lib\/(common\/utils|token)$/,
+        replacement: 'markdown-it/lib/$1.mjs',
+      },
+    ],
   },
   server: {
     port: 3000,

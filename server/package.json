@@ -52,7 +52,24 @@
     "multiparty": "^4.3.0",
     "qs": "^6.15.2",
     "serialize-javascript": "^7.0.7",
-    "uuid": "$uuid"
+    "uuid": "$uuid",
+    "compression": "^1.8.2",
+    "glob@10": "^14.0.6",
+    "minimatch@9": "^11.0.8",
+    "minimatch@10": "^11.0.8",
+    "sails-hook-sockets": {
+      "proxy-addr": "^2.0.8",
+      "semver": "^7.8.6"
+    },
+    "captains-log": {
+      "semver": "^7.8.6"
+    },
+    "sails": {
+      "semver": "^7.8.6"
+    },
+    "skipper": {
+      "semver": "^7.8.6"
+    }
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1009.0",
@@ -74,21 +91,21 @@
     "lodash": "^4.18.1",
     "mime-types": "^3.0.2",
     "moment": "^2.30.1",
-    "nodemailer": "^9.1.1",
+    "nodemailer": "^10.6.11",
     "otplib": "^12.0.1",
     "patch-package": "^8.0.1",
     "pg": "^8.20.0",
     "read": "^5.0.1",
-    "rimraf": "^6.1.3",
+    "rimraf": "^6.1.6",
     "sails": "^1.5.17",
     "sails-hook-orm": "^4.0.3",
     "sails-hook-sockets": "^3.0.2",
     "sails-postgresql": "^5.0.1",
     "serve-static": "^2.2.1",
-    "sharp": "^0.35.4",
+    "sharp": "^0.35.5",
     "skipper": "^0.9.8",
     "ua-parser-js": "^2.0.10",
-    "undici": "^7.24.0",
+    "undici": "^7.30.1",
     "uuid": "^11.1.1",
     "validator": "^13.15.26",
     "winston": "^3.19.0",
